@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>STUDENT<span>CORE</span></h2>
+                <p>Management System</p>
+            </div>
+        </div>
+
+        <div class="menu-section">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav class="navigation">
+
+                <a href="#dashboard" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#enrollment" class="nav-link">
+                    <span class="nav-icon">♙</span>
+                    <span>Enrollment</span>
+                </a>
+
+                <a href="#grades" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Grades</span>
+                </a>
+
+                <a href="#attendance" class="nav-link">
+                    <span class="nav-icon">◷</span>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="#profile" class="nav-link">
+                    <span class="nav-icon">◎</span>
+                    <span>Profile</span>
+                </a>
+
+            </nav>
+
+            <p class="menu-title second-title">PREFERENCES</p>
+
+            <nav class="navigation">
+
+                <a href="#settings" class="nav-link">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="#help" class="nav-link">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="support-card">
+                <div class="support-icon">✦</div>
+                <h3>Need Help?</h3>
+                <p>Contact our support team for assistance.</p>
+                <a href="#help">Get Support →</a>
+            </div>
+
+            <a href="#logout" class="logout-link">
+                <span>⇥</span> Log Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <p class="breadcrumb">Pages / Dashboard</p>
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text"
+                           id="studentSearch"
+                           placeholder="Search students...">
+                </div>
+
+                <button class="notification-btn" type="button">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="user-info">
+
+                    <div class="user-avatar">?</div>
+
+                    <div>
+                        <h4>New User</h4>
+                        <p>Administrator</p>
+                    </div>
+
+                    <span class="dropdown-arrow">⌄</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">WELCOME 👋</p>
+                    <h2>Welcome to StudentCORE!</h2>
+                    <p>Manage your students and their academic information.</p>
+                </div>
+
+                <button class="primary-btn"
+                        type="button"
+                        onclick="document.getElementById('enrollment-form').scrollIntoView({behavior:'smooth'})">
+                    + New Enrollment
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon cyan">♙</div>
+                        <span class="stat-trend">0%</span>
+                    </div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <span class="stat-description">Registered students</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">▤</div>
+                        <span class="stat-trend">0%</span>
+                    </div>
+                    <p>Active Courses</p>
+                    <h2 id="totalCourses">0</h2>
+                    <span class="stat-description">Available courses</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">◷</div>
+                        <span class="stat-trend">0%</span>
+                    </div>
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">0%</h2>
+                    <span class="stat-description">Overall attendance</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon pink">★</div>
+                        <span class="stat-trend">0%</span>
+                    </div>
+                    <p>Average GPA</p>
+                    <h2 id="averageGPA">0.00</h2>
+                    <span class="stat-description">Academic performance</span>
+                </div>
+
+            </div>
+
+
+            <!-- ANALYTICS -->
+
+            <div class="analytics-grid">
+
+                <div class="content-card enrollment-chart">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Enrollment Analytics</h3>
+                            <p>Student enrollment overview</p>
+                        </div>
+
+                        <select id="analyticsFilter">
+                            <option value="year">This Year</option>
+                            <option value="month">This Month</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container">
+
+                        <div class="chart-y-axis">
+                            <span>500</span>
+                            <span>400</span>
+                            <span>300</span>
+                            <span>200</span>
+                            <span>100</span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-area">
+
+                            <div class="chart-grid-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="chart-bars" id="enrollmentChart">
+                                <p class="empty-message">
+                                    No enrollment data available yet.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERFORMANCE -->
+
+                <div class="content-card performance-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Academic Performance</h3>
+                            <p>Overall student performance</p>
+                        </div>
+                    </div>
+
+                    <div class="performance-circle">
+                        <div class="circle-inner">
+                            <h2 id="averageScore">0%</h2>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+
+                    <div class="performance-details">
+
+                        <div>
+                            <span class="legend cyan-bg"></span>
+                            <p>Excellent</p>
+                            <strong id="excellentPercentage">0%</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend purple-bg"></span>
+                            <p>Good</p>
+                            <strong id="goodPercentage">0%</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend blue-bg"></span>
+                            <p>Average</p>
+                            <strong id="averagePercentage">0%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW STUDENT FORM -->
+
+            <div id="enrollment-form" class="content-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>New Student Enrollment</h3>
+                        <p>Enter student information to register a new student.</p>
+                    </div>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName"
+                               name="studentName"
+                               placeholder="Enter student name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId"
+                               name="studentId"
+                               placeholder="Enter student ID"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address</label>
+                        <input type="email" id="studentEmail"
+                               name="studentEmail"
+                               placeholder="Enter email address"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentDepartment">Department</label>
+                        <input type="text" id="studentDepartment"
+                               name="studentDepartment"
+                               placeholder="Enter department"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentCourse">Course</label>
+                        <input type="text" id="studentCourse"
+                               name="studentCourse"
+                               placeholder="Enter course name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enrollmentDate">Enrollment Date</label>
+                        <input type="date" id="enrollmentDate"
+                               name="enrollmentDate"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Add Student
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ENROLLMENT TABLE -->
+
+            <div id="enrollment" class="content-card enrollment-table">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Student Enrollments</h3>
+                        <p>Registered student records</p>
+                    </div>
+
+                    <span class="view-all" id="enrollmentCount">
+                        0 Students
+                    </span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Student ID</th>
+                                <th>Course</th>
+                                <th>Enrollment Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody">
+                            <tr id="emptyStudentRow">
+                                <td colspan="6"
+                                    style="text-align:center; padding:30px;">
+                                    No students registered yet.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM SECTION -->
+
+            <div class="bottom-grid">
+
+                <!-- ATTENDANCE -->
+
+                <div id="attendance" class="content-card attendance-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Attendance Overview</h3>
+                            <p>Student attendance information</p>
+                        </div>
+                    </div>
+
+                    <div class="attendance-percentage">
+                        <h2 id="attendanceOverview">0%</h2>
+                        <span>No attendance records yet</span>
+                    </div>
+
+                    <div class="attendance-progress">
+                        <div class="progress-fill"
+                             id="attendanceProgress"></div>
+                    </div>
+
+                    <div class="attendance-footer">
+                        <span id="presentDays">Present: 0 Days</span>
+                        <span id="absentDays">Absent: 0 Days</span>
+                    </div>
+
+                </div>
+
+
+                <!-- EVENTS -->
+
+                <div class="content-card events-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Upcoming Events</h3>
+                            <p>Manage your academic schedule</p>
+                        </div>
+                    </div>
+
+                    <div id="eventsContainer">
+                        <p class="empty-message">
+                            No upcoming events available.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRADES -->
+
+            <div id="grades" class="content-card grades-section">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Academic Grades</h3>
+                        <p>Student academic results</p>
+                    </div>
+
+                    <span class="view-all" id="gradeCount">
+                        0 Results
+                    </span>
+                </div>
+
+                <div class="grade-list" id="gradeList">
+                    <p class="empty-message">
+                        No academic results available yet.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <div id="profile" class="content-card profile-section">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Student Profile</h3>
+                        <p>Student personal academic information</p>
+                    </div>
+
+                    <button type="button"
+                            class="view-all"
+                            id="editProfileBtn">
+                        Edit Profile
+                    </button>
+                </div>
+
+                <div class="profile-details" id="profileDetails">
+
+                    <div>
+                        <span>Full Name</span>
+                        <strong id="profileName">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Student ID</span>
+                        <strong id="profileId">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Department</span>
+                        <strong id="profileDepartment">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Email Address</span>
+                        <strong id="profileEmail">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Current Semester</span>
+                        <strong id="profileSemester">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Academic Session</span>
+                        <strong id="profileSession">—</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+                <p>© 2026 StudentHub. All Rights Reserved.</p>
+                <p>Designed for Better Academic Management ✦</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="profile-modal-overlay" id="profileModal" hidden>
+
+    <div class="profile-modal">
+
+        <div class="profile-modal-header">
+
+            <div>
+                <h2>Edit Profile</h2>
+                <p>Update your personal academic information.</p>
+            </div>
+
+            <button type="button"
+                    class="profile-modal-close"
+                    id="closeProfileModal">
+                ×
+            </button>
+
+        </div>
+
+        <form id="profileForm">
+
+            <div class="form-group">
+                <label for="editName">Full Name</label>
+                <input type="text"
+                       id="editName"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="editID">Student ID</label>
+                <input type="text"
+                       id="editID"
+                       placeholder="Enter your student ID">
+            </div>
+
+            <div class="form-group">
+                <label for="editDepartment">Department</label>
+                <input type="text"
+                       id="editDepartment"
+                       placeholder="Enter your department">
+            </div>
+
+            <div class="form-group">
+                <label for="editEmail">Email Address</label>
+                <input type="email"
+                       id="editEmail"
+                       placeholder="Enter your email address">
+            </div>
+
+            <div class="form-group">
+                <label for="editSemester">Current Semester</label>
+                <input type="text"
+                       id="editSemester"
+                       placeholder="Enter your semester">
+            </div>
+
+            <div class="form-group">
+                <label for="editSession">Academic Session</label>
+                <input type="text"
+                       id="editSession"
+                       placeholder="Enter your academic session">
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button type="button"
+                        class="profile-cancel-btn"
+                        id="cancelProfileEdit">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="profile-save-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+<script>
+    alert("HTML JavaScript is working!");
+</script>
+</body>
+</html>
